@@ -18,7 +18,21 @@ Legend: `[x]` done, `[ ]` not started, `(You)` a step done by the human.
     simulation packages. The one exception is three marked lines in `packages/fixed/src/exact.ts`.
   - Random testing found one fault, in the test reference (not the engine): kept in
     `tests/lib/fixed-regressions.ts`.
-- [ ] Step 2. Fields
+- [x] Step 2. Fields
+  - The world is 1,024 by 1,024 cells in 256 chunks of 64 by 64 (`packages/fields`). Each cell
+    holds nine whole numbers: fire, water, wind, earth, heat, pressure, motion, direction, mana.
+    Where a chunk is stored never shows; the update order is chunks 0 to 255, cells 0 to 4,095.
+  - 10,000,000 random reads, writes, neighbour lookups and between-cell samples match a plain
+    reference grid. Random testing found no fault in this step.
+  - The generator makes every cell from the seed, eight knobs (0 to 100 each) and the cell's own
+    position. The same seed gives the identical world in any chunk order, in any storage
+    arrangement, and in Node and the test browser.
+  - Measured (full test run, best of 300): visiting every cell reading one field 1.09 ms, the
+    four elements 2.90 ms, all nine values 7.75 ms. The first two are held under 4 ms by the
+    test. Reading all nine values of every cell is NOT under 4 ms; the test holds it under 16.
+  - Measured: generating one world takes 2.64 s on one core.
+  - Rivers are drawn along the contours of a noise pattern; they do not yet run downhill. Real
+    flow comes with the water rules in step 6.
 - [ ] Step 3. The energy ledger
 - [ ] Step 4. Heat
 - [ ] Step 5. Pressure and motion
