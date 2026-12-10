@@ -2,3 +2,9 @@ node_modules/
 .DS_Store
 .env
 *.log
+.neoncore/attachments/
+test-results/
+playwright-report/
+dist/
+handoff/
+Runewright_Build_Guide.docx
