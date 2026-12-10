@@ -10,7 +10,14 @@ Legend: `[x]` done, `[ ]` not started, `(You)` a step done by the human.
 ## Session 1: the fixed-point field engine and energy ledger
 
 - [x] Step 0. Set up the project
-- [ ] Step 1. Fixed-point numbers
+- [x] Step 1. Fixed-point numbers
+  - Numbers are 32-bit integers scaled by 2^16 (`packages/fixed`). 31 operations, each checked
+    against a big-integer reference on 10,000,000 random inputs; Node and the test browser agree
+    on 1,000,000 inputs per operation. Measured: sin and cos largest error 0.5181 of a unit.
+  - `npm run lint` (`tools/float-lint.ts`) fails the build on floating point in the nine
+    simulation packages. The one exception is three marked lines in `packages/fixed/src/exact.ts`.
+  - Random testing found one fault, in the test reference (not the engine): kept in
+    `tests/lib/fixed-regressions.ts`.
 - [ ] Step 2. Fields
 - [ ] Step 3. The energy ledger
 - [ ] Step 4. Heat

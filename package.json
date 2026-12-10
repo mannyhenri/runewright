@@ -8,7 +8,8 @@
   ],
   "scripts": {
     "dev": "vite packages/sandbox --port 5317 --strictPort",
-    "build": "vite build packages/sandbox",
+    "lint": "node tools/float-lint.ts",
+    "build": "npm run lint && vite build packages/sandbox",
     "typecheck": "tsc --noEmit",
     "test": "playwright test",
     "shot": "node tests/lib/shot.mjs"
