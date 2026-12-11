@@ -42,7 +42,7 @@ Legend: `[x]` done, `[ ]` not started, `(You)` a step done by the human.
     for); `transferExact` moves all or nothing; `split` divides by a fixed carry rule so the
     parts always sum to the whole.
   - 100,000,000 random transfers and splits in ten scenarios match a plain reference model after
-    every operation, and the total never changed. Measured: 23,925,198 transfers reduced at the
+    every operation, and the total never changed. Measured: 21,925,198 transfers reduced at the
     source, 1,419,134 reduced at the destination, 14,496,379 all-or-nothing transfers refused,
     16,793,676 splits cut down. Random testing found no fault in this step.
   - Test mode logs every transfer. Measured: 75 of 75 planted leaks located to the exact rule,
