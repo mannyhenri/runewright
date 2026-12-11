@@ -33,7 +33,26 @@ Legend: `[x]` done, `[ ]` not started, `(You)` a step done by the human.
   - Measured: generating one world takes 2.64 s on one core.
   - Rivers are drawn along the contours of a noise pattern; they do not yet run downhill. Real
     flow comes with the water rules in step 6.
-- [ ] Step 3. The energy ledger
+- [x] Step 3. The energy ledger
+  - Energy changes only by a transfer naming a rule, a source account, a destination account and
+    an amount (`packages/ledger`). An account is one store of one cell. There are five stores:
+    heat, latent, pressure, motion, mana. Latent (energy held in matter) is totalled under heat.
+    The four others are the world grid's own values; the ledger keeps latent itself.
+  - `transfer` moves what it can (never more than the source holds or the destination has room
+    for); `transferExact` moves all or nothing; `split` divides by a fixed carry rule so the
+    parts always sum to the whole.
+  - 100,000,000 random transfers and splits in ten scenarios match a plain reference model after
+    every operation, and the total never changed. Measured: 23,925,198 transfers reduced at the
+    source, 1,419,134 reduced at the destination, 14,496,379 all-or-nothing transfers refused,
+    16,793,676 splits cut down. Random testing found no fault in this step.
+  - Test mode logs every transfer. Measured: 75 of 75 planted leaks located to the exact rule,
+    cell, store and amount when checked after each rule. `audit()` also finds a change that
+    skips the ledger but keeps the sums.
+  - Measured cost of test mode (full test run): 17.2% on a stand-in step of 8,211,986 transfers
+    (plain 201.3 ms, test mode 235.9 ms, of which the check is 8.3 ms). The real step does not
+    exist yet, so this must be measured again in step 9.
+  - Not yet on the books: matter (fire, water, wind, earth) comes in step 5 and living things in
+    step 8. The log holds 33,554,432 transfers between clean checks and refuses more.
 - [ ] Step 4. Heat
 - [ ] Step 5. Pressure and motion
 - [ ] Step 6. Fire, water, wind and earth together
