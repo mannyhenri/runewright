@@ -117,3 +117,7 @@ At the start of a sitting: read `CLAUDE.md` and `PROGRESS.md`, run all the tests
 next unchecked step. After each step the project is committed and saved as a bundle with
 `git bundle create handoff/runewright-latest.bundle --all`, so it can be cloned from that one
 file.
+
+## License
+
+MIT. See [`LICENSE`](LICENSE).
